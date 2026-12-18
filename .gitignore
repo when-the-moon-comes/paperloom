@@ -1,0 +1,17 @@
+# Runtime data and private credentials
+.env
+.env.*
+!.env.example
+AI配置.txt
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local dependencies and generated files
+node_modules/
+__pycache__/
+*.py[cod]
+data/
+paper-library/
+archive/papers/

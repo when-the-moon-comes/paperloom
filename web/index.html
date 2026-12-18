@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe8"><title>Paperloom — 论文阅读工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/_vendor/katex/katex.min.css">
+  <script defer src="/_vendor/katex/katex.min.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">p.</span><span>paperloom<small>LOCAL PAPER STUDIO</small></span></a><div class="top-meta"><span class="local-dot"></span> 本机工作区 <span class="divider"></span><span id="engine">正在检查解析器…</span></div></header>
+  <main>
+    <section class="hero"><div class="eyebrow">A QUIETER WAY TO READ PAPERS</div><h1>让论文回到<br><em>清晰的阅读顺序。</em></h1><p>由 DeepSeek DSH Agent 阅读 PDF，整理正文、公式、图表和来源页码；论文原文始终可追溯，每一处不确定都明确标出。</p>
+      <div class="dropzone" id="dropzone"><input id="file" type="file" accept="application/pdf,.pdf" hidden><div class="upload-icon">↑</div><div class="drop-copy"><strong>把论文 PDF 放在这里</strong><span>或 <button class="text-button" id="choose">浏览文件</button>　·　最大 100 MB</span></div><button class="primary" id="parse">选择 PDF</button></div>
+      <div class="privacy-note"><span>◇</span> PDF 与匹配的参考稿会发送给 DeepSeek API；PDF、TXT、Markdown、结构数据和图片归档在本机</div>
+    </section>
+    <section class="workbench" id="workbench" hidden>
+      <div class="work-head"><div><div class="eyebrow">EXTRACTION PREVIEW</div><h2 id="paper-title">论文预览</h2><div class="metadata" id="meta"></div></div><div class="work-actions"><button class="toolbar-button" id="focus-toggle" aria-pressed="false">专注阅读</button><button class="toolbar-button" id="notes-toggle" aria-pressed="false">自动笔记模式 <span id="notes-count">0</span></button><button class="secondary" id="download">下载解析包</button></div></div>
+      <div class="simple-focus-controls" id="focus-controls" hidden>
+        <span class="focus-control-label">简单专注</span>
+        <div class="focus-granularity" role="group" aria-label="焦点单位"><button type="button" data-granularity="paragraph" aria-pressed="true">段落</button><button type="button" data-granularity="window" aria-pressed="false">阅读窗口</button></div>
+        <label class="focus-dim-control" for="focus-dim"><span>周围文字淡化</span><input id="focus-dim" type="range" min="0" max="3" value="1"><output id="focus-dim-value">轻</output></label>
+        <button class="focus-step" id="focus-prev" type="button" aria-label="上一个焦点">↑</button><span class="focus-key-hint">Alt + ↑ / ↓ 移动焦点</span><button class="focus-step" id="focus-next" type="button" aria-label="下一个焦点">↓</button>
+      </div>
+      <div class="reader-grid"><article id="content" class="paper-content"></article><aside><div class="aside-title">解析概况</div><div id="stats"></div><div class="quality-box"><div class="aside-title">需要复核</div><div id="review"></div></div><div class="aside-title dsh-title">Agent 状态</div><div class="dsh-card" id="dsh-status">检查本机 DSH…</div></aside></div>
+    </section>
+    <section class="library" id="library">
+      <div class="library-head"><div><div class="eyebrow">YOUR PAPER SHELF</div><h2>我的论文</h2><p>AI 处理后的 PDF、提取文本、结构信息和配图会保存在本机项目的 <code>paper-library</code> 文件夹。</p></div><label class="filter-label">阅读状态<select id="status-filter"><option value="all">全部论文</option><option value="unread">未读</option><option value="reading">阅读中</option><option value="read">已读</option></select></label></div>
+      <div id="paper-list" class="paper-list"><div class="library-empty">正在载入论文库…</div></div>
+    </section>
+    <section class="sample"><div><div class="eyebrow">REFERENCE TEXT</div><h2>用已有提炼稿<br>看一眼目标格式。</h2><p>这份样本文本只用于对照论文内容与排版，不会被当作给 Agent 的指令。</p><button class="secondary" id="sample">查看 TXT 参考稿 <span>↗</span></button></div><div class="sample-card"><div class="paper-mini"><div class="mini-kicker">IEEE TRANSACTIONS · REFERENCE</div><div class="mini-title">Dynamic Load Model for Data Centers with Pattern-Consistent Calibration</div><div class="mini-author">Siyu Lu · Chenhan Xiao · Yang Weng</div><div class="mini-rule"></div><div class="mini-label">ABSTRACT</div><p>The rapid growth of large-scale data centers has made accurate dynamic data center load modeling increasingly important for power system analysis…</p><div class="mini-label">I. INTRODUCTION</div><p>Data centers exhibit fast workload-driven variability and protection-driven disconnection behavior…</p><div class="mini-equation">dη(t) = −(1/τη)(η(t) − μη)dt + σξdW<tspan>t</tspan> + Σ A<sub>k</sub></div><div class="mini-caption">Fig. 1　Pattern-consistent calibration framework</div></div></div></section>
+  </main>
+  <dialog id="sample-dialog"><div class="dialog-head"><div><div class="eyebrow">SOURCE TEXT · REFERENCE ONLY</div><strong id="sample-name"></strong></div><button id="close-sample" aria-label="关闭">×</button></div><pre id="sample-text"></pre></dialog>
+  <div id="toast" role="status"></div><script src="/app.js"></script>
+</body></html>
